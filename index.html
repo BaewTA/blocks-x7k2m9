@@ -268,32 +268,27 @@
   .mstat.right{margin-left:auto;text-align:right}
 
   .laneWrap{position:relative;width:min(94vw,400px);height:min(62vh,470px);
-            display:flex;justify-content:center;gap:7px;z-index:2;
-            -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 100%);
-            mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 100%)}
+            display:flex;justify-content:center;gap:7px;z-index:2;overflow:hidden}
+  /* затухание сверху: обычный градиент вместо CSS-маски (маска — лишний проход композитинга) */
+  .laneFade{position:absolute;left:0;right:0;top:0;height:19%;pointer-events:none;z-index:1;
+            background:linear-gradient(180deg,rgba(9,12,24,.96),rgba(9,12,24,.5) 58%,rgba(9,12,24,0))}
   .mlane{position:relative;flex:1 1 0;max-width:94px;border-radius:16px;touch-action:none;
          background:linear-gradient(180deg,rgba(140,90,255,.05),rgba(150,90,255,.17));
-         box-shadow:inset 0 0 0 1px rgba(178,138,255,.30),inset 0 0 30px rgba(147,51,234,.20);
-         transition:box-shadow .12s ease,background .12s ease}
-  .mlane.kick{background:linear-gradient(180deg,rgba(150,100,255,.10),rgba(170,110,255,.26));
-              box-shadow:inset 0 0 0 1px rgba(214,178,255,.6),inset 0 0 36px rgba(168,85,247,.36)}
-  .mlane.hit{box-shadow:inset 0 0 0 1px #fff,inset 0 0 42px rgba(232,121,249,.75)}
+         box-shadow:inset 0 0 0 1px rgba(178,138,255,.30),inset 0 0 30px rgba(147,51,234,.20)}
+  /* пульс бочки — только прозрачность подсветки, никакой перекраски дорожки */
+  .mlaneGlow{position:absolute;inset:0;border-radius:16px;pointer-events:none;opacity:0;
+             background:radial-gradient(120% 62% at 50% 100%,rgba(180,110,255,.75),rgba(168,85,247,0) 72%);
+             transition:opacity .12s ease}
+  .mlane.kick .mlaneGlow{opacity:.45}
+  .mlane.hit .mlaneGlow{opacity:1}
   .mlane:after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:2px;border-radius:2px;
                background:linear-gradient(90deg,transparent,#c084fc,transparent);opacity:.5}
-  .mshape{position:absolute;display:grid;gap:2px}
-  .mshape i{border-radius:4px;background:var(--c);
-            box-shadow:inset 0 -2px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.22)}
-  .mshape.tgt{left:50%;bottom:14px;transform:translateX(-50%);
-              filter:drop-shadow(0 0 12px rgba(192,132,252,.55))}
-  .mshape.tgt i{background:rgba(192,132,252,.10);
-                box-shadow:inset 0 0 0 2px rgba(236,214,255,.62),0 0 10px rgba(192,132,252,.25)}
-  .mshape.tgt.beat i{box-shadow:inset 0 0 0 2px #fff,0 0 16px rgba(232,121,249,.65)}
-  .mshape.tgt.now i{background:rgba(232,121,249,.42);
-                    box-shadow:inset 0 0 0 2px #fff,0 0 22px rgba(232,121,249,.95)}
-  .mshape.tgt.beat{filter:drop-shadow(0 0 20px rgba(232,121,249,.9))}
-  .mnote{left:50%;top:0;transform:translate(-50%,0);opacity:.55;will-change:transform,opacity;
-         filter:drop-shadow(0 0 8px rgba(168,85,247,.5))}
-  .mnote.land{opacity:1;filter:drop-shadow(0 0 18px rgba(255,255,255,.9))}
+  /* фигуры рисуются один раз в canvas: ореол и блики уже внутри картинки,
+     поэтому в кадре нет ни filter, ни теней — только transform */
+  .mshape{position:absolute;background-repeat:no-repeat;background-size:100% 100%}
+  .mshape.tgt{left:50%;transform:translateX(-50%)}
+  .mnote{left:50%;top:0;will-change:transform}
+  .mnote.land{opacity:1}
 
   .mCount{position:absolute;left:0;right:0;top:44%;text-align:center;pointer-events:none;z-index:5;
           font-size:64px;font-weight:600;color:#fff;text-shadow:0 0 30px rgba(232,121,249,.9);
@@ -328,7 +323,7 @@
   .mOverCard .btn{display:block;width:100%;margin-top:9px}
 
   .mpause{position:fixed;inset:0;z-index:110;display:grid;place-items:center;
-          background:rgba(6,8,16,.7);backdrop-filter:blur(3px);animation:mFade .3s ease both}
+          background:rgba(6,8,16,.86);animation:mFade .3s ease both}
   .mpause.hidden{display:none}
   .mpauseCard{background:linear-gradient(180deg,rgba(28,18,44,.96),rgba(16,11,28,.96));
               border:1px solid rgba(196,145,255,.32);border-radius:20px;padding:22px 26px;
@@ -453,7 +448,7 @@
 
   /* ---------- результат ---------- */
   .over{position:fixed;inset:0;z-index:80;display:grid;place-items:center;
-        background:rgba(6,9,16,.55);backdrop-filter:blur(2px)}
+        background:rgba(6,9,16,.86)}
   .over.hidden{display:none}
   .over.show{animation:overFade .5s ease-out}
   @keyframes overFade{from{opacity:0}to{opacity:1}}
@@ -1802,9 +1797,15 @@
     if (!belt.rafAt || now - belt.rafAt > 150) beltStep(now);
   }, 60);
 
+  function resetTrayStyle() {
+    trayEl.style.removeProperty('--tcell');   // иначе останется размер палитры уровней
+    trayEl.classList.remove('palette');
+  }
+
   function startBelt() {
     clearGhosts();
     beltReset();
+    resetTrayStyle();
     mode = 'belt'; lvl = -1; target = 0;
     ROWS = BELT_WINDOW; COLS = BELT_COLS; mask = null;
     grid = [];
@@ -2341,23 +2342,66 @@
 
 
   // ---- отрисовка дорожек и фигур ----
-  function mShapeEl(sh, cell, cls, color) {
-    const el = document.createElement('div');
-    el.className = 'mshape' + (cls ? ' ' + cls : '');
+  // Фигура рисуется в canvas ОДИН раз: скругления, блик, ореол — всё внутри картинки.
+  // В кадре элемент только двигается через transform, без filter и теней.
+  function mSprite(sh, cell, kind, color) {
+    const gap = 2;
     const rows = sh.m.length, cols = sh.m[0].length;
-    el.style.gridTemplateColumns = 'repeat(' + cols + ',' + cell + 'px)';
-    el.style.gridTemplateRows = 'repeat(' + rows + ',' + cell + 'px)';
-    el.style.width = (cols * cell + (cols - 1) * 2) + 'px';
-    el.style.height = (rows * cell + (rows - 1) * 2) + 'px';
-    el.style.setProperty('--c', color);
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const d = document.createElement('i');
-        if (!sh.m[r][c]) d.style.visibility = 'hidden';
-        el.appendChild(d);
+    const w = cols * cell + (cols - 1) * gap;
+    const h = rows * cell + (rows - 1) * gap;
+    const pad = Math.ceil(cell * 1.3);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cv = document.createElement('canvas');
+    cv.width = Math.ceil((w + pad * 2) * dpr);
+    cv.height = Math.ceil((h + pad * 2) * dpr);
+    const g = cv.getContext('2d');
+    g.scale(dpr, dpr);
+    g.translate(pad, pad);
+
+    const r = Math.max(3, cell * 0.22);
+    const cells = [];
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        if (sh.m[y][x]) cells.push([x * (cell + gap), y * (cell + gap)]);
       }
     }
-    return el;
+    function rr(x, y, ww, hh, rad) {
+      g.beginPath();
+      g.moveTo(x + rad, y);
+      g.arcTo(x + ww, y, x + ww, y + hh, rad);
+      g.arcTo(x + ww, y + hh, x, y + hh, rad);
+      g.arcTo(x, y + hh, x, y, rad);
+      g.arcTo(x, y, x + ww, y, rad);
+      g.closePath();
+    }
+
+    if (kind === 'note' || kind === 'miss') {
+      g.shadowColor = kind === 'miss' ? 'rgba(255,55,95,.9)' : 'rgba(168,85,247,.7)';
+      g.shadowBlur = cell * 0.9;
+      g.fillStyle = color;
+      cells.forEach(function (c) { rr(c[0], c[1], cell, cell, r); g.fill(); });
+      g.shadowBlur = 0;
+      cells.forEach(function (c) {
+        g.fillStyle = 'rgba(255,255,255,.22)';
+        rr(c[0], c[1], cell, cell * 0.34, r); g.fill();
+        g.fillStyle = 'rgba(0,0,0,.20)';
+        rr(c[0], c[1] + cell * 0.66, cell, cell * 0.34, r); g.fill();
+      });
+    } else {
+      const now = kind === 'tgtNow', beat = kind === 'tgtBeat';
+      g.shadowColor = now ? 'rgba(232,121,249,.95)' : beat ? 'rgba(232,121,249,.85)' : 'rgba(192,132,252,.6)';
+      g.shadowBlur = now ? cell * 1.1 : beat ? cell * 1.0 : cell * 0.7;
+      g.lineWidth = 2;
+      g.strokeStyle = (now || beat) ? '#fff' : 'rgba(236,214,255,.62)';
+      if (now) g.fillStyle = 'rgba(232,121,249,.42)';
+      cells.forEach(function (c) {
+        rr(c[0] + 1, c[1] + 1, cell - 2, cell - 2, Math.max(2, r - 1));
+        if (now) g.fill();
+        g.stroke();
+      });
+      g.shadowBlur = 0;
+    }
+    return {url: cv.toDataURL(), w: w + pad * 2, h: h + pad * 2, pad: pad, w0: w, h0: h};
   }
 
   function buildLanes() {
@@ -2370,16 +2414,47 @@
     M_SHAPES.forEach(function (sh, i) {
       const lane = document.createElement('div');
       lane.className = 'mlane';
-      const tgt = mShapeEl(sh, cell, 'tgt', sh.c);
-      lane.appendChild(tgt);
+      const glow = document.createElement('i');
+      glow.className = 'mlaneGlow';
+      lane.appendChild(glow);
+
+      const sp = {
+        tgt: mSprite(sh, cell, 'tgt', sh.c),
+        beat: mSprite(sh, cell, 'tgtBeat', sh.c),
+        now: mSprite(sh, cell, 'tgtNow', sh.c),
+        note: mSprite(sh, cell, 'note', sh.c),
+        miss: mSprite(sh, cell, 'miss', sh.c)
+      };
+      const tg = document.createElement('div');
+      tg.className = 'mshape tgt';
+      tg.style.width = sp.tgt.w + 'px';
+      tg.style.height = sp.tgt.h + 'px';
+      tg.style.bottom = (14 - sp.tgt.pad) + 'px';
+      tg.style.backgroundImage = 'url(' + sp.tgt.url + ')';
+      lane.appendChild(tg);
       wrap.appendChild(lane);
+
       const tgtH = sh.m.length * cell + (sh.m.length - 1) * 2;
-      MG.lanes.push({el: lane, tgt: tgt, cell: cell, color: sh.c, sh: sh, tgtH: tgtH, top: 0});
+      MG.lanes.push({el: lane, tgt: tg, cell: cell, color: sh.c, sh: sh, tgtH: tgtH, top: 0,
+                     pad: sp.tgt.pad, sp: sp, state: 'tgt', beat: false, now: false});
     });
+    const fade = document.createElement('i');
+    fade.className = 'laneFade';
+    wrap.appendChild(fade);
     // геометрию считаем после вставки в DOM
     MG.lanes.forEach(function (L) {
       L.top = L.el.clientHeight - 14 - L.tgtH;
     });
+  }
+
+  // состояние мишени меняется картинкой, а не фильтром/тенями
+  function tgtPaint(i) {
+    const L = MG.lanes[i];
+    if (!L || !L.tgt || !L.sp) return;
+    const st = L.now ? 'now' : L.beat ? 'beat' : 'tgt';
+    if (L.state === st) return;
+    L.state = st;
+    L.tgt.style.backgroundImage = 'url(' + L.sp[st].url + ')';
   }
 
   function updateMusicHud() {
@@ -2408,17 +2483,28 @@
     const L = MG.lanes[lane];
     if (!L) return;
     L.el.classList.add('hit');
-    L.tgt.classList.add('beat');
-    setTimeout(function () { L.el.classList.remove('hit'); L.tgt.classList.remove('beat'); }, 130);
+    L.beat = true;
+    tgtPaint(lane);
+    clearTimeout(L.bt);
+    L.bt = setTimeout(function () {
+      L.el.classList.remove('hit');
+      L.beat = false;
+      tgtPaint(lane);
+    }, 130);
   }
 
   function addNote(abs, lane) {
     MG.spawned = (MG.spawned || 0) + 1;
     const L = MG.lanes[lane];
     if (!L) return;
-    const el = mShapeEl(L.sh, L.cell, 'mnote', L.color);
+    const el = document.createElement('div');
+    el.className = 'mshape mnote';
+    el.style.width = L.sp.note.w + 'px';
+    el.style.height = L.sp.note.h + 'px';
+    el.style.backgroundImage = 'url(' + L.sp.note.url + ')';
+    el.style.opacity = '.55';
     L.el.appendChild(el);
-    MG.notes.push({b: abs, lane: lane, el: el, dead: false, missed: false});
+    MG.notes.push({b: abs, lane: lane, el: el, dead: false, missed: false, op: 0.55});
   }
 
   function layoutNotes(pos) {
@@ -2428,21 +2514,20 @@
       if (!n.el) { MG.notes.splice(i, 1); continue; }
       if (n.dead) continue;
       const rem = n.b - pos;
-      const y = L.top - (rem / M_FALL) * (L.top + L.tgtH);
+      const y = L.top - (rem / M_FALL) * (L.top + L.tgtH) - L.pad;
       n.el.style.transform = 'translate(-50%,' + y.toFixed(1) + 'px)';
       if (n.missed) {
-        n.el.style.opacity = '0.85';
-        n.el.style.filter = 'drop-shadow(0 0 10px #ff375f)';
         if (y > L.top + L.tgtH + 40) { n.el.remove(); MG.notes.splice(i, 1); }
       } else {
-        n.el.style.opacity = (0.55 + 0.45 * Math.max(0, 1 - rem / M_FALL)).toFixed(2);
-        n.el.style.filter = 'drop-shadow(0 0 8px rgba(168,85,247,.55))';
+        const op = Math.round((0.55 + 0.45 * Math.max(0, 1 - rem / M_FALL)) * 20) / 20;
+        if (op !== n.op) { n.op = op; n.el.style.opacity = op; }
         if (Math.abs(rem) < 0.12) near[n.lane] = true;
       }
     }
     for (let i = 0; i < MG.lanes.length; i++) {
       const L = MG.lanes[i];
-      if (L && L.tgt) L.tgt.classList.toggle('now', near[i]);
+      if (!L) continue;
+      if (L.now !== !!near[i]) { L.now = !!near[i]; tgtPaint(i); }
     }
   }
 
@@ -2477,6 +2562,10 @@
       if (n.dead || n.missed) continue;
       if (pos - n.b > M_OK) {
         n.missed = true;
+        if (n.el && MG.lanes[n.lane]) {
+          n.el.style.backgroundImage = 'url(' + MG.lanes[n.lane].sp.miss.url + ')';
+          n.el.style.opacity = '.9';
+        }
         MG.combo = 0;
         MG.lives--;
         mMissSound();
@@ -3198,7 +3287,7 @@
     applyChrome();
     fit();
     drawGrid();
-    trayEl.style.removeProperty('--tcell');          // размер палитры считаем заново
+    resetTrayStyle();                               // размер палитры считаем заново
     trayEl.classList.toggle('palette', md === 'level');
     renderTray();
     updateHud();
@@ -3394,6 +3483,30 @@
     if (sp) sp.addEventListener('pointerdown', reveal);
     window.addEventListener('keydown', reveal, {once: true});
     setTimeout(reveal, 5000);
+  })();
+
+  // ?perf — счётчик кадров, чтобы сравнивать телефоны
+  (function perfOverlay() {
+    if (location.search.indexOf('perf') < 0) return;
+    const d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9999;pointer-events:none;' +
+      'font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#9ef;background:rgba(0,0,0,.6);' +
+      'padding:5px 7px;border-radius:7px;white-space:pre';
+    document.body.appendChild(d);
+    let last = performance.now(), frames = 0, acc = 0, long = 0, worst = 0, t0 = performance.now();
+    (function loop(t) {
+      const dt = t - last; last = t;
+      frames++; acc += dt;
+      if (dt > 32) long++;
+      if (dt > worst) worst = dt;
+      if (t - t0 > 600) {
+        d.textContent = Math.round(frames * 1000 / acc) + ' fps · long ' + long +
+                        ' · worst ' + Math.round(worst) + ' ms\n' +
+                        innerWidth + 'x' + innerHeight + ' · dpr ' + (window.devicePixelRatio || 1).toFixed(2);
+        frames = 0; acc = 0; long = 0; worst = 0; t0 = t;
+      }
+      requestAnimationFrame(loop);
+    })(performance.now());
   })();
 
   try { soundOn = localStorage.getItem('blocks.sound') !== '0'; } catch (e) {}
