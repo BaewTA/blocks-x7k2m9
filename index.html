@@ -61,43 +61,43 @@
         filter:drop-shadow(0 8px 26px rgba(125,211,252,.18))}
   .menuBtns{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:34px;
             width:min(84vw,300px)}
-  .menuBtns .btn{width:100%;font-size:27px;font-weight:600;padding:16px 16px;border-radius:18px;
-                 text-transform:lowercase;letter-spacing:.005em;text-align:center;
-                 border-width:1px;border-style:solid}
+  .menuBtns .btn{width:100%;font-size:27px;font-weight:600;padding:18px 16px;border-radius:18px;
+                 text-transform:lowercase;letter-spacing:.005em;text-align:center}
   /* у каждого режима свой негромкий цвет */
-  .btn.tone1{background:linear-gradient(180deg,#8ee0ff,#2aa8ee);color:#062033;border-color:#cdf2ff;
-             box-shadow:0 12px 26px rgba(42,168,238,.35),inset 0 2px 0 rgba(255,255,255,.55)}
-  .btn.tone2{background:linear-gradient(180deg,#7ff0c0,#17b98a);color:#03251c;border-color:#c9ffe8;
-             box-shadow:0 12px 26px rgba(23,185,138,.32),inset 0 2px 0 rgba(255,255,255,.5)}
-  .btn.tone3{background:linear-gradient(180deg,#cbb8ff,#7c5cf5);color:#170c33;border-color:#e4d9ff;
-             box-shadow:0 12px 26px rgba(124,92,245,.34),inset 0 2px 0 rgba(255,255,255,.45)}
-  .btn.tone4{background:linear-gradient(180deg,#ffd977,#f5a524);color:#2e1c02;border-color:#ffe9b3;
-             box-shadow:0 12px 28px rgba(245,165,36,.34),inset 0 2px 0 rgba(255,255,255,.5)}
+  .btn.tone1{background:linear-gradient(180deg,#8ee0ff,#2aa8ee);color:#062033;
+             box-shadow:0 12px 26px rgba(42,168,238,.35)}
+  .btn.tone2{background:linear-gradient(180deg,#7ff0c0,#17b98a);color:#03251c;
+             box-shadow:0 12px 26px rgba(23,185,138,.32)}
+  .btn.tone3{background:linear-gradient(180deg,#cbb8ff,#7c5cf5);color:#170c33;
+             box-shadow:0 12px 26px rgba(124,92,245,.34)}
+  .btn.tone4{background:linear-gradient(180deg,#ffd977,#f5a524);color:#2e1c02;
+             box-shadow:0 12px 28px rgba(245,165,36,.34)}
   .btn{border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:650;color:#08111f;
        background:linear-gradient(180deg,#7dd3fc,#38bdf8);cursor:pointer;
        box-shadow:0 10px 24px rgba(56,189,248,.22)}
   .btn.ghost{background:var(--panel);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
   .btn:active{transform:scale(.97)}
   .menuBest{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
-  #scrMenu{opacity:0;transition:opacity .45s ease}
+  #scrMenu{opacity:0;transition:opacity 1s ease}
   #scrMenu.in{opacity:1}
 
   /* ---------- заставка: облако из тумана ---------- */
   #splash{position:fixed;inset:0;z-index:130;display:grid;place-items:center;
-          animation:splashGone .4s ease 1.52s both}
+          animation:splashGone .3s ease 4.98s both}
   @keyframes splashGone{to{opacity:0;visibility:hidden;pointer-events:none}}
   .cloudWrap{position:relative;width:min(76vw,330px);aspect-ratio:16/10;
              will-change:transform,opacity;backface-visibility:hidden;
-             animation:cloudIn 1.5s cubic-bezier(.22,.72,.24,1) both}
+             animation:cloudIn 5s ease-in-out both}
   /* «туман» — статичный градиент, а не анимированный blur */
   .cloudWrap::before{content:'';position:absolute;inset:-16%;border-radius:50%;
              pointer-events:none;background:radial-gradient(circle at 50% 56%,
              rgba(176,204,244,.20),rgba(176,204,244,0) 62%)}
+  /* 0-1с из тумана, 1-4с висит, 4-5с тонет */
   @keyframes cloudIn{
-    0%  {opacity:0;transform:translateY(44px) scale(.62)}
-    26% {opacity:1;transform:translateY(0)    scale(1)}
-    58% {opacity:1;transform:translateY(-5px) scale(1.012)}
-    100%{opacity:0;transform:translateY(-56px) scale(1.06)}
+    0%  {opacity:0;transform:translateY(38px) scale(.86)}   /* туман */
+    20% {opacity:1;transform:translateY(0)    scale(1)}     /* 1 с — проявилось */
+    80% {opacity:1;transform:translateY(0)    scale(1.006)} /* 4 с — висит */
+    100%{opacity:0;transform:translateY(46px) scale(.94)}   /* 5 с — утонуло */
   }
   .cloud{position:relative;width:100%;height:100%;filter:drop-shadow(0 16px 28px rgba(3,6,12,.55))}
   .cloud i{position:absolute;border-radius:50%;
@@ -116,14 +116,15 @@
     -webkit-text-fill-color:transparent;color:transparent;
     filter:drop-shadow(0 2px 0 rgba(255,255,255,.75)) drop-shadow(0 10px 14px rgba(60,50,110,.22))}
 
-  .iconBtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
-           color:var(--text);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer}
+  .iconBtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
+           color:var(--text);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer}
+  .iconBtn svg{width:24px;height:24px}
   .iconBtn:active{transform:scale(.94)}
   .iconBtn.off{opacity:.45}
   .sound{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px}
   /* звук — плоская миниатюрная иконка без рамки и фона */
-  .iconBtn.sound{width:34px;height:34px;padding:0;border:0;background:none;box-shadow:none;
-                 color:var(--muted);display:grid;place-items:center}
+  .iconBtn.sound{width:38px;height:38px;padding:0;border:0;background:none;box-shadow:none;
+                 color:var(--muted);font-size:21px;display:grid;place-items:center}
   .iconBtn.sound:active{transform:scale(.92)}
   .iconBtn.sound.off{opacity:.45}
   .sound svg{display:block}
@@ -153,6 +154,12 @@
   .levelCard .nm{font-size:15px;font-weight:650;margin-top:6px}
   .levelCard .tg{font-size:12px;color:var(--muted);margin-top:3px}
   .levelCard .st{font-size:11px;color:#34d399;margin-top:4px;height:14px}
+  /* восемь карточек: экран прокручивается, но центрируется, когда место есть */
+  #scrLevels{justify-content:flex-start;overflow-y:auto;padding-top:calc(10px + env(safe-area-inset-top))}
+  #scrLevels .levels{margin:auto 0;flex:0 0 auto}
+  #scrLevels .levelCard{padding:10px}
+  #scrLevels .levelCard .ic{font-size:20px}
+  #scrLevels .resetProgress{margin-top:6px}
 
   /* ---------- настройки конвейера ---------- */
   .setup{width:min(92vw,364px);display:flex;flex-direction:column;gap:14px}
@@ -165,11 +172,12 @@
   .chip.on{background:linear-gradient(180deg,#7dd3fc,#38bdf8);color:#08111f;border-color:transparent}
 
   /* ---------- игра ---------- */
-  .hud{width:var(--bw);display:flex;align-items:center;gap:8px}
+  .hud{width:var(--bw);display:flex;align-items:center;gap:8px;position:relative;z-index:1}
   .stat{display:flex;flex-direction:column;line-height:1.1}
-  .stat .lab{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .stat b{font-size:22px;font-variant-numeric:tabular-nums}
+  .stat .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .stat b{font-size:26px;font-variant-numeric:tabular-nums}
   .stat.right{margin-left:auto;text-align:right}
+  .stat.zones.hidden{display:none}
   .goalBar{width:var(--bw);height:6px;border-radius:99px;background:var(--panel);
            box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
   .goalBar.hidden{display:none}
@@ -225,13 +233,30 @@
 
 
   /* ---------- кнопка music ---------- */
-  .btn.tone5{background:linear-gradient(180deg,#ffb3e0,#ff2d95);color:#33051e;border-color:#ffd6ee;
-             box-shadow:0 12px 26px rgba(255,45,149,.34),inset 0 2px 0 rgba(255,255,255,.5)}
+  .btn.tone5{background:linear-gradient(180deg,#ffb3e0,#ff2d95);color:#33051e;
+             box-shadow:0 12px 26px rgba(255,45,149,.34)}
 
   /* ---------- режим music ---------- */
   #scrMusic{overflow:hidden}
   .mdeco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5;z-index:0}
   .mdeco path{fill:none;stroke-width:2.6;stroke-linecap:round}
+  /* спокойный фон free: нежно-зелёные линии медленно дышат */
+  .freeDeco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  /* зелёная дымка вокруг — только в free */
+  #scrGame.free::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(62% 40% at 50% 6%,rgba(34,197,94,.20),rgba(34,197,94,0) 72%),
+               radial-gradient(72% 44% at 50% 100%,rgba(22,163,74,.22),rgba(22,163,74,0) 74%)}
+  .freeDeco.hidden{display:none}
+  .freeDeco path{fill:none;stroke-linecap:round}
+  .freeDeco path.halo{stroke-width:9;opacity:.3}
+  .freeDeco path.core{stroke-width:3}
+  .freeDeco .fgl{animation:fbreathe 9s ease-in-out infinite}
+  @keyframes fbreathe{
+    0%,100%{opacity:.45}
+    40%{opacity:1}
+    66%{opacity:.62}
+  }
+  @media (prefers-reduced-motion: reduce){ .freeDeco .fgl{animation:none;opacity:.7} }
 
   .musicHud{width:var(--bw);display:flex;align-items:center;gap:9px;z-index:3}
   .mhearts{display:flex;gap:5px;align-items:center}
@@ -311,6 +336,9 @@
               min-width:220px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
   .mpauseTitle{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#e9d5ff;margin-bottom:16px}
   .mpauseCard .btn{display:block;width:100%;margin-top:9px}
+  .pResetBest{margin-top:16px;border:0;background:none;color:var(--muted);font-family:var(--font);
+              font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .pResetBest.hidden{display:none}
 
   .mToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;
            width:100%;padding:8px 2px;border:0;background:transparent;color:var(--text);
@@ -324,6 +352,7 @@
   .mToggle[data-on="1"] i{background:linear-gradient(180deg,#a5f3fc,#38bdf8)}
   .mToggle[data-on="1"] i:after{transform:translateX(20px);background:#062033}
   .mToggle span{opacity:.92}
+  .mdiffBest{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:6px;letter-spacing:.04em}
   .mcalibNote{width:100%;text-align:center;font-size:12.5px;line-height:1.45;color:#b9a7d8}
   .mcalibBtn{width:100%}
   .calibWrap{position:relative;width:min(88vw,360px);height:min(46vh,340px);border-radius:20px;
@@ -358,7 +387,7 @@
   .toast{font-weight:600}
   .earthEndTxt{font-weight:500}
 
-  .board{display:grid;gap:var(--gap);padding:4px;border-radius:14px;touch-action:none}
+  .board{display:grid;gap:var(--gap);padding:4px;border-radius:14px;touch-action:none;position:relative;z-index:1}
   .board.rect{background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 1px var(--line)}
   .cell{background:var(--panel2);border-radius:6px;
         box-shadow:inset 0 0 0 1px rgba(255,255,255,.035);
@@ -374,7 +403,7 @@
   @keyframes flash{0%{background:#fff;box-shadow:0 0 18px rgba(255,255,255,.9)}
                    100%{background:var(--panel2);box-shadow:none}}
 
-  .tray{width:var(--bw);display:flex;gap:8px;margin-top:calc(var(--cell) - 10px)}
+  .tray{width:var(--bw);display:flex;gap:8px;margin-top:calc(var(--cell) - 10px);position:relative;z-index:1}
   .slot{
     flex:1 1 0;min-width:0;
     height:calc(var(--tcell) * 5 + var(--tgap) * 4 + 16px);
@@ -384,6 +413,13 @@
   }
   .slot.empty{opacity:.3}
   .slot.dragging{opacity:.22}
+  /* ---------- уровни: палитра фигур ---------- */
+  .tray.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+                margin-top:calc(var(--cell)*.55);--tcell:calc(var(--cell)*.42)}
+  .tray.palette .slot{flex:none;height:auto;min-height:calc(var(--tcell)*3 + var(--tgap)*2 + 14px);
+                      padding:7px 0;border-radius:10px}
+  .tray.palette .slot.empty{opacity:.14}
+  .cell.dead{box-shadow:inset 0 0 0 2px rgba(255,55,95,.85);background:rgba(255,55,95,.16)}
   .piece{display:grid}
   .pc{border-radius:5px;background:transparent}
   .pc.on{background:var(--c);
@@ -467,7 +503,6 @@
     <button class="btn tone1" id="btnLevels">levels</button>
     <button class="btn tone2" id="btnFree">free</button>
     <button class="btn tone3" id="btnBelt">conveyor</button>
-    <button class="btn tone4" id="btnEarth">earth</button>
     <button class="btn tone5" id="btnMusic">music</button>
   </div>
 </section>
@@ -525,6 +560,7 @@
         <button class="chip" data-val="normal">normal</button>
         <button class="chip" data-val="hard">double taps</button>
       </div>
+      <div class="mdiffBest" id="mdiffBest">best 0</div>
     </div>
     <div class="setupGroup">
       <div class="setupLab">feedback</div>
@@ -558,6 +594,7 @@
     <div class="mhearts" id="mHearts"><i class="mheart"></i><i class="mheart"></i><i class="mheart"></i></div>
     <div class="mstat"><span class="lab">score</span><b id="mScore">0</b></div>
     <div class="mstat right"><span class="lab">combo</span><b id="mCombo">0</b></div>
+    <div class="mstat"><span class="lab">best</span><b id="mBest">0</b></div>
     <button class="iconBtn" id="musicPause" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.6"/><rect x="14" y="5" width="4" height="14" rx="1.6"/></svg></button>
     <button class="iconBtn sound" id="soundBtn8" style="position:static" aria-label="Sound">🔊</button>
   </div>
@@ -593,12 +630,40 @@
   <div class="mpauseCard">
     <div class="mpauseTitle">pause</div>
     <button class="btn" id="mResume">continue</button>
+    <button class="btn ghost" id="pRestart">restart</button>
     <button class="btn ghost" id="mPauseMenu">menu</button>
+    <button class="pResetBest" id="pResetBest">reset best</button>
   </div>
 </div>
 
 <!-- ================= ИГРА ================= -->
 <section class="screen hidden" id="scrGame">
+  <svg class="freeDeco hidden" id="freeDeco" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="fdg1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4ade80" stop-opacity="0"/>
+        <stop offset=".45" stop-color="#22c55e"/>
+        <stop offset="1" stop-color="#16a34a" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="fdg2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#86efac" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#4ade80" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g class="fgl" style="animation-delay:-1s">
+      <path class="halo" d="M-20 150 C 120 70, 250 240, 410 140" stroke="url(#fdg1)"/>
+      <path class="core" d="M-20 150 C 120 70, 250 240, 410 140" stroke="url(#fdg1)"/></g>
+    <g class="fgl" style="animation-delay:-4.5s">
+      <path class="halo" d="M-30 620 C 100 540, 290 720, 420 600" stroke="url(#fdg2)"/>
+      <path class="core" d="M-30 620 C 100 540, 290 720, 420 600" stroke="url(#fdg2)"/></g>
+    <g class="fgl" style="animation-delay:-7s">
+      <path class="halo" d="M60 320 C 190 260, 210 440, 400 370" stroke="url(#fdg1)"/>
+      <path class="core" d="M60 320 C 190 260, 210 440, 400 370" stroke="url(#fdg1)"/></g>
+    <g class="fgl" style="animation-delay:-2.5s">
+      <path class="halo" d="M-10 760 C 140 690, 260 820, 410 740" stroke="url(#fdg2)"/>
+      <path class="core" d="M-10 760 C 140 690, 260 820, 410 740" stroke="url(#fdg2)"/></g>
+  </svg>
   <div class="earthTop hidden" id="earthTop">
     <div class="stageTitle" id="stageTitle">inner core</div>
     <div class="stageBar"><i id="stageFill"></i></div>
@@ -609,10 +674,11 @@
     <button class="iconBtn sound" id="soundBtn5" aria-label="Sound">🔊</button>
   </div>
   <div class="hud">
-    <div class="stat"><span class="lab">score</span><b id="score">0</b></div>
+    <div class="stat"><span class="lab" id="scoreLab">score</span><b id="score">0</b></div>
+    <div class="stat right zones hidden" id="zonesStat"><span class="lab">zones</span><b id="zonesVal">0</b></div>
     <div class="stat right"><span class="lab" id="goalLab">best</span><b id="goalVal">0</b></div>
-    <button class="iconBtn" id="btnPause" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.6"/><rect x="14" y="5" width="4" height="14" rx="1.6"/></svg></button>
-    <button class="iconBtn" id="btnRestart" aria-label="Restart">↻</button>
+    <button class="iconBtn hidden" id="btnUndo" aria-label="Undo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 7 4.5 12l5 5"/><path d="M4.5 12h9.5a4.5 4.5 0 0 1 0 9h-2"/></svg></button>
+    <button class="iconBtn" id="btnPause" aria-label="Pause"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.6"/><rect x="14" y="5" width="4" height="14" rx="1.6"/></svg></button>
     <button class="iconBtn sound" id="soundBtn3" style="position:static" aria-label="Sound">🔊</button>
   </div>
   <div class="goalBar hidden" id="goalBar"><i id="goalFill"></i></div>
@@ -651,6 +717,7 @@
     {k:'J',  m:[[1,0,0],[1,1,1]]},
     {k:'L',  m:[[0,0,1],[1,1,1]]},
     {k:'L3', m:[[1,0],[1,1]], flip:true},                // маленькая Г из 3 клеток
+    {k:'L5', m:[[1,0,0],[1,0,0],[1,1,1]], flip:true},    // большая Г из 5 клеток
     {k:'R6', m:[[1,1,1],[1,1,1]]},                       // прямоугольник 3×2
     {k:'I5', m:[[1,1,1,1,1]], mode:'free'}               // линия из 5 — только свободный режим
   ];
@@ -701,45 +768,71 @@
   })();
 
   // ================== уровни ==================
+  // маски уровней: плотные силуэты без «шипов» в одну клетку —
+  // такие фигуры раскладываются на 6-8 кусков и собираются руками
+  // лёгкие идут подряд по цепочке, сложные открываются вместе с ними и ничего не блокируют
   const LEVELS = [
-    { name:'tree', icon:'🎄', target:250, art:[
+    { name:'tree', icon:'🎄', tier:'easy', pieces:7, art:[
       '....#....',
       '...###...',
-      '...###...',
       '..#####..',
-      '..#####..',
-      '.#######.',
       '.#######.',
       '#########',
-      '....#....'
+      '...###...'
     ]},
-    { name:'heart', icon:'❤️', target:300, art:[
+    { name:'fish', icon:'🐟', tier:'hard', pieces:8, art:[
+      '...###...',
+      '.#######.',
+      '#########',
+      '#########',
+      '.###.###.'
+    ]},
+    { name:'heart', icon:'❤️', tier:'easy', pieces:7, art:[
+      '.##...##.',
+      '#########',
+      '.#######.',
+      '..#####..',
+      '...###...'
+    ]},
+    { name:'castle', icon:'🏰', tier:'hard', pieces:9, art:[
+      '..#####..',
+      '.##...##.',
       '.##...##.',
       '#########',
       '#########',
-      '.#######.',
+      '#########'
+    ]},
+    { name:'car', icon:'🚙', tier:'easy', pieces:7, art:[
       '..#####..',
+      '.#######.',
+      '#########',
+      '#########',
+      '##.....##'
+    ]},
+    { name:'crown', icon:'👑', tier:'hard', pieces:9, art:[
+      '##.##.##.',
+      '##.##.##.',
+      '#########',
+      '#########',
+      '#########'
+    ]},
+    { name:'ship', icon:'⛵', tier:'easy', pieces:7, art:[
+      '....#....',
       '...###...',
-      '....#....'
+      '..#####..',
+      '.#######.',
+      '#########',
+      '..#####..'
     ]},
-    { name:'car', icon:'🚙', target:350, art:[
-      '....#####..',
-      '...######..',
-      '###########',
-      '###########',
-      '.##.....##.',
-      '.##.....##.'
-    ]},
-    { name:'ship', icon:'⛵', target:400, art:[
-      '....#.....',
-      '....##....',
-      '...###....',
-      '..####....',
-      '.#####....',
-      '##########',
-      '##########',
-      '.########.',
-      '..######..'
+    { name:'bone', icon:'🦴', tier:'hard', pieces:9, art:[
+      '##...##',
+      '#######',
+      '#######',
+      '..###..',
+      '..###..',
+      '#######',
+      '#######',
+      '##...##'
     ]}
   ];
 
@@ -750,12 +843,12 @@
   const LINE_PTS = 20;   // база за линию
   const LINE_PER_CELL = 4; // плюс за каждую клетку в линии (длинные линии дороже)
   const MULTI_PTS = 10;  // добавка за линии сверх первой
-  const MILESTONE = 150; // «Даша молодец» в свободном режиме
 
   // ================== DOM ==================
   const $ = id => document.getElementById(id);
   const boardEl = $('board'), trayEl = $('tray');
   const scoreEl = $('score'), goalLabEl = $('goalLab'), goalValEl = $('goalVal');
+  const zonesStatEl = $('zonesStat'), zonesValEl = $('zonesVal');
   const goalBarEl = $('goalBar'), goalFillEl = $('goalFill');
   const overEl = $('over'), overTitleEl = $('overTitle'), overTextEl = $('overText');
   const overMainEl = $('overMain'), overMenuEl = $('overMenu');
@@ -841,8 +934,32 @@
   function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
 
   // ================== хранилище ==================
-  function loadBest() { try { best = parseInt(localStorage.getItem('blocks10.best'), 10) || 0; } catch (e) { best = 0; } }
-  function saveBest() { try { localStorage.setItem('blocks10.best', String(best)); } catch (e) {} }
+  // рекорды по режимам (раньше был один общий ключ blocks10.best)
+  const BESTS = {free: 0, belt: 0, music: 0, musicHard: 0};
+  function loadBESTS() {
+    try {
+      const v = JSON.parse(localStorage.getItem('blocks.bests') || 'null');
+      if (v && typeof v === 'object') {
+        ['free', 'belt', 'music', 'musicHard'].forEach(function (k) {
+          if (typeof v[k] === 'number') BESTS[k] = v[k];
+        });
+      } else {
+        const legacy = parseInt(localStorage.getItem('blocks10.best'), 10);
+        if (legacy > 0) { BESTS.free = legacy; saveBESTS(); }
+      }
+    } catch (e) {}
+  }
+  function saveBESTS() {
+    try { localStorage.setItem('blocks.bests', JSON.stringify(BESTS)); } catch (e) {}
+  }
+  function bestKeyFor(m) {
+    if (m === 'belt') return 'belt';
+    // в ритме рекорд свой для каждой сложности
+    if (m === 'music') return MG.diff === 'hard' ? 'musicHard' : 'music';
+    return 'free';
+  }
+  function loadBest(m) { best = BESTS[bestKeyFor(m || mode)] || 0; }
+  function saveBest() { const k = bestKeyFor(mode); if (best > (BESTS[k] || 0)) { BESTS[k] = best; saveBESTS(); } }
   function loadBeltCfg() {
     try {
       const s = JSON.parse(localStorage.getItem('blocks.beltCfg') || '{}');
@@ -924,6 +1041,33 @@
       if (p) slot.appendChild(buildPieceEl(p, '--tcell', '--tgap'));
       trayEl.appendChild(slot);
     });
+    paletteFit();
+  }
+
+  // широкая фигура (линия из пяти) не влезает в слот палитры — ужимаем весь ряд
+  let palFitting = false;
+  function paletteFit() {
+    if (mode !== 'level' || palFitting) return;
+    palFitting = true;
+    try {
+      for (let pass = 0; pass < 4; pass++) {          // ужимаем итеративно, пока не влезет
+        const els = document.querySelectorAll('#tray .slot .piece');
+        if (!els.length) break;
+        let worstW = 0, slotW = 0;
+        els.forEach(function (el) {
+          const r = el.getBoundingClientRect();
+          if (r.width > worstW) {
+            worstW = r.width;
+            slotW = el.closest('.slot').getBoundingClientRect().width - 9;
+          }
+        });
+        if (!worstW || !slotW || worstW <= slotW + 0.5) break;
+        const cur = parseFloat(trayEl.style.getPropertyValue('--tcell')) ||
+                    (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell')) || 30) * 0.42;
+        trayEl.style.setProperty('--tcell', (cur * (slotW / worstW) * 0.97).toFixed(2) + 'px');
+        renderTray();
+      }
+    } finally { palFitting = false; }
   }
 
   // ================== правила ==================
@@ -1056,6 +1200,13 @@
     tray[idx] = null;
     drawGrid();
 
+    if (mode === 'level') {                      // уровни: только укладка, без линий
+      LVL.undo.push({p: p, idx: idx, row: row, col: col});
+      renderTray(); sfx.place(); vibrate(8);
+      updateHud(); levelAfterMove();
+      return true;
+    }
+
     const res = clearLines();
     let pts = 0;
     if (res.lines) {
@@ -1074,18 +1225,11 @@
     vibrate(res.lines ? 22 : 8);
     if (res.lines) sfx.clear(res.lines); else sfx.place();
 
-    checkMilestone();
     if (mode === 'level' && score >= target) { finishLevel(); return true; }
     checkOver();
     return true;
   }
 
-  function checkMilestone() {
-    if (mode !== 'free' || toastShown || score < MILESTONE) return;
-    toastShown = true;
-    showToast('Dasha, well done!');
-    sfx.level();
-  }
 
   function showToast(text) {
     toastEl.textContent = text;
@@ -1132,13 +1276,14 @@
     sfx.win();
     const done = loadDone();
     if (done.indexOf(lvl) < 0) { done.push(lvl); saveDone(done); }
-    const next = lvl + 1, hasNext = next < LEVELS.length;
+    const next = lvl + 1;
+    const hasNext = next < LEVELS.length && levelUnlocked(next);
     showOverlay({
       title: 'level complete!',
-      text: 'score: <b>' + score + '</b> · goal ' + target,
+      text: 'shape filled · ' + ((LVL.bags[lvl] || []).length) + ' pieces',
       main: hasNext ? ('level ' + (next + 1)) : 'menu',
       onMain: hasNext ? (() => startLevel(next)) : goMenu,
-      second: 'restart', onSecond: () => startLevel(lvl)
+      second: 'new layout', onSecond: () => startLevel(lvl, true)
     });
   }
 
@@ -1667,6 +1812,7 @@
     tray = refillTray();
     score = 0; over = false; won = false; toastShown = false;
     hideOverlay(); hideToast();
+    loadBest();
     fit();
     buildBeltBoard();
     applyChrome();
@@ -1686,6 +1832,11 @@
   // видимость блоков интерфейса под текущий режим
   function applyChrome() {
     const em = mode === 'earth';
+    const fd = $('freeDeco');
+    if (fd) fd.classList.toggle('hidden', mode !== 'free');
+    const gs = $('scrGame');
+    if (gs) gs.classList.toggle('free', mode === 'free');
+    $('btnUndo').classList.toggle('hidden', mode !== 'level');
     $('earthTop').classList.toggle('hidden', !em);
     $('earthBtns').classList.toggle('hidden', !em);
     const hud = document.querySelector('#scrGame .hud');
@@ -2235,6 +2386,9 @@
   function updateMusicHud() {
     $('mScore').textContent = MG.score;
     $('mCombo').textContent = MG.combo;
+    const bk = bestKeyFor('music');
+    if (MG.score > (BESTS[bk] || 0)) { BESTS[bk] = MG.score; saveBESTS(); }
+    if ($('mBest')) $('mBest').textContent = BESTS[bk] || 0;
     const hs = document.querySelectorAll('#mHearts .mheart');
     for (let i = 0; i < hs.length; i++) hs[i].classList.toggle('off', i >= MG.lives);
   }
@@ -2438,6 +2592,8 @@
     const th = $('tgHit'), tv = $('tgVib');
     if (th) th.dataset.on = MCFG.hit ? '1' : '0';
     if (tv) tv.dataset.on = MCFG.vib ? '1' : '0';
+    const mb = $('mdiffBest');
+    if (mb) mb.textContent = 'best ' + (BESTS[bestKeyFor('music')] || 0);
   }
 
   function startMusic() {
@@ -2473,7 +2629,12 @@
   }
 
   // ---- пауза ----
-  function showPause() { $('mpause').classList.remove('hidden'); }
+  function showPause() {
+    const em = (mode === 'earth');
+    $('pRestart').classList.toggle('hidden', em);
+    $('pResetBest').classList.toggle('hidden', em || mode === 'level');
+    $('mpause').classList.remove('hidden');
+  }
   function hidePause() { $('mpause').classList.add('hidden'); }
 
   function musicPause() {
@@ -2612,17 +2773,28 @@
   // ================== HUD и размер ==================
   function updateHud() {
     if (mode === 'earth') return;          // в «Земле» нет ни счёта, ни цели
-    scoreEl.textContent = score;
+    if (mode === 'level') {
+      $('scoreLab').textContent = 'left';
+      scoreEl.textContent = tray.filter(Boolean).length;
+    } else {
+      $('scoreLab').textContent = 'score';
+      scoreEl.textContent = score;
+    }
     if (mode === 'belt') {
-      goalLabEl.textContent = 'zones';
-      goalValEl.textContent = belt.completed;
+      goalLabEl.textContent = 'best';
+      goalValEl.textContent = best;
+      zonesStatEl.classList.remove('hidden');
+      zonesValEl.textContent = belt.completed;
       goalBarEl.classList.add('hidden');
     } else if (mode === 'level') {
-      goalLabEl.textContent = 'goal';
-      goalValEl.textContent = target;
+      zonesStatEl.classList.add('hidden');
+      const pct = Math.round(levelFill() * 100);
+      goalLabEl.textContent = 'filled';
+      goalValEl.textContent = pct + '%';
       goalBarEl.classList.remove('hidden');
-      goalFillEl.style.width = Math.min(100, (score / target) * 100) + '%';
+      goalFillEl.style.width = pct + '%';
     } else {
+      zonesStatEl.classList.add('hidden');
       goalLabEl.textContent = 'best';
       goalValEl.textContent = best;
       goalBarEl.classList.add('hidden');
@@ -2634,7 +2806,8 @@
     const vh = window.innerHeight;
     const byW = Math.floor((vw - 46) / COLS);
     const extra = mode === 'earth' ? 112 : 0;            // заголовок, полоса, новости
-    const byH = Math.floor((vh - 140 - extra) / (ROWS + 3.4));   // лоток = 5 строк фигуры
+    const trayRows = mode === 'level' ? 6.4 : 3.4;       // в уровнях палитра в две строки
+    const byH = Math.floor((vh - 140 - extra) / (ROWS + trayRows));
     const cell = Math.max(14, Math.min(byW, byH, 50));
     document.documentElement.style.setProperty('--cell', cell + 'px');
     document.documentElement.style.setProperty('--n', COLS);
@@ -2644,6 +2817,7 @@
     fit();
     if (drag) endDrag(false);
     if (mode === 'belt' && belt.active) { buildBeltBoard(); }
+    if (mode === 'level') { trayEl.style.removeProperty('--tcell'); renderTray(); paletteFit(); }
   });
   window.addEventListener('orientationchange', () => setTimeout(fit, 150));
 
@@ -2713,11 +2887,12 @@
     showScreen('scrMenu');
   }
 
-  const LEVEL_TITLES = ['level one', 'level two', 'level three', 'level four'];
+  const LEVEL_TITLES = ['level one', 'level two', 'level three', 'level four',
+                        'level five', 'level six', 'level seven', 'level eight'];
 
   function levelUnlocked(i) {
     if (i === 0) return true;
-    return loadDone().indexOf(i - 1) >= 0;
+    return loadDone().indexOf(i - 1) >= 0;         // строго по очереди
   }
 
   function renderLevels() {
@@ -2732,12 +2907,271 @@
       b.innerHTML = '<div class="ic">' + (unlocked ? L.icon : '🔒') + '</div>' +
                     '<div class="nm">' + LEVEL_TITLES[i] +
                       (passed ? ' <span class="ok">✓</span>' : '') + '</div>' +
-                    '<div class="tg">goal: ' + L.target + ' points</div>';
+                    '<div class="tg">fill the ' + L.name + ' · ' + L.pieces + ' pieces</div>';
       b.onclick = function () { if (unlocked) startLevel(i); };
       levelListEl.appendChild(b);
     });
     const rp = $('resetProgress');
     if (rp) rp.classList.toggle('hidden', done.length === 0);
+  }
+
+
+  // ================== уровни: мешок фигур ==================
+  // Фигура-маска раскладывается на куски (обратная сборка), игрок получает
+  // ровно эти куски и должен заполнить силуэт целиком.
+  const LVL = {bags: {}, seed: {}, undo: [], dead: [], sol: {}};
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function pieceArea(p) {
+    const m = p.m, h = p.h || m.length, w = p.w || m[0].length;
+    let n = 0;
+    for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) if (m[r][c]) n++;
+    return n;
+  }
+
+  function levelMaskOf(L) {
+    const rows = L.art.length;
+    const cols = Math.max.apply(null, L.art.map(s => s.length));
+    const mk = new Uint8Array(rows * cols);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) mk[r * cols + c] = L.art[r][c] === '#' ? 1 : 0;
+    }
+    return {rows: rows, cols: cols, mk: mk};
+  }
+
+  // набор фигур для генерации: сначала крупные (мешок короче), в лёгких без зигзагов
+  function levelPool(tier, minA, maxA) {
+    return POSES.all.filter(function (p) {
+      const a = pieceArea(p);
+      if (a < minA || a > maxA) return false;
+      if (tier === 'easy' && (p.k === 'Z' || p.k === 'S')) return false;
+      return true;
+    });
+  }
+
+  function fitsFree(p, r0, c0, free, rows, cols) {
+    if (r0 < 0 || c0 < 0 || r0 + p.h > rows || c0 + p.w > cols) return false;
+    for (let r = 0; r < p.h; r++) {
+      for (let c = 0; c < p.w; c++) {
+        if (!p.m[r][c]) continue;
+        if (free[(r0 + r) * cols + c0 + c] !== 1) return false;
+      }
+    }
+    return true;
+  }
+
+  function stampFree(p, r0, c0, free, cols, v) {
+    for (let r = 0; r < p.h; r++) {
+      for (let c = 0; c < p.w; c++) {
+        if (p.m[r][c]) free[(r0 + r) * cols + c0 + c] = v;
+      }
+    }
+  }
+
+  // точная укладка маски фигурами: DFS по первой свободной клетке
+  function buildBag(rows, cols, mk, rnd, pool, nodeLimit) {
+    // позы хранят только матрицу — добавляем размеры, чтобы работали h/w
+    pool = pool.map(function (p) {
+      return {k: p.k, m: p.m, h: p.m.length, w: p.m[0].length};
+    });
+    const free = Uint8Array.from(mk);
+    const out = [];
+    const CAP = 2;                       // не больше двух одинаковых фигур в мешке
+    let nodes = 0;
+
+    function kindCount(k) {
+      let n = 0;
+      for (let i = 0; i < out.length; i++) if (out[i].p.k === k) n++;
+      return n;
+    }
+
+    function firstEmpty() {
+      for (let i = 0; i < free.length; i++) if (free[i] === 1) return i;
+      return -1;
+    }
+
+    function rec() {
+      if (++nodes > nodeLimit) return false;
+      const i = firstEmpty();
+      if (i < 0) return true;
+      const tr = (i / cols) | 0, tc = i % cols;
+      const cands = [];
+      for (let k = 0; k < pool.length; k++) {
+        const p = pool[k];
+        for (let dr = 0; dr < p.h; dr++) {
+          for (let dc = 0; dc < p.w; dc++) {
+            if (!p.m[dr][dc]) continue;
+            const r0 = tr - dr, c0 = tc - dc;
+            if (fitsFree(p, r0, c0, free, rows, cols)) cands.push([p, r0, c0]);
+          }
+        }
+      }
+      // крупные куски первыми: так мешок получается компактнее (6-7 фигур)
+      const keyed = cands.map(function (c) { return {c: c, k: pieceArea(c[0]) * 100 + rnd() * 40}; });
+      keyed.sort(function (a, b) { return b.k - a.k; });
+      for (let k = 0; k < keyed.length; k++) cands[k] = keyed[k].c;
+      const filtered = cands.filter(function (c) { return kindCount(c[0].k) < CAP; });
+      if (!filtered.length) return false;
+      for (let k = 0; k < filtered.length; k++) {
+        const p = filtered[k][0], r0 = filtered[k][1], c0 = filtered[k][2];
+        stampFree(p, r0, c0, free, cols, 0);
+        out.push({p: p, r: r0, c: c0});
+        if (rec()) return true;
+        out.pop();
+        stampFree(p, r0, c0, free, cols, 1);
+      }
+      return false;
+    }
+
+    return rec() ? out.slice() : null;
+  }
+
+  // сколько мест у фигуры на пустом поле: 1-2 значит «одно место, думать нечего»
+  function spotCount(p, rows, cols, mk) {
+    let n = 0;
+    for (let r = 0; r + p.h <= rows; r++)
+      for (let c = 0; c + p.w <= cols; c++)
+        if (fitsFree(p, r, c, mk, rows, cols)) n++;
+    return n;
+  }
+
+  function bagOptions(bag, rows, cols, mk) {
+    let min = 999, sum = 0;
+    const kinds = {};
+    bag.forEach(function (s) {
+      const n = spotCount(s.p, rows, cols, mk);
+      if (n < min) min = n;
+      sum += n;
+      kinds[s.p.k] = 1;
+    });
+    return {min: min, avg: sum / Math.max(1, bag.length), kinds: Object.keys(kinds).length};
+  }
+
+  // мешок уровня: перебираем зёрна и берём не только короткий, но и «свободный» —
+  // чтобы у каждой фигуры было несколько мест, а не одно единственное
+  function levelBag(i) {
+    if (LVL.bags[i]) return LVL.bags[i];
+    const L = LEVELS[i], m = levelMaskOf(L);
+    const tiers = [[5, 6], [4, 6], [3, 6]];
+    let best = null, bestQ = -1e9, found = false;
+    for (let t = 0; t < tiers.length && !found; t++) {
+      const pool = levelPool(L.tier || 'easy', tiers[t][0], tiers[t][1]);
+      for (let s = 0; s < 6; s++) {
+        const rnd = mulberry32(0x9E3779B1 ^ (i * 7919 + (((LVL.seed[i] || 0) * 100 + t) * 10 + s) * 104729));
+        const bag = buildBag(m.rows, m.cols, m.mk, rnd, pool, 20000);
+        if (!bag) continue;
+        const o = bagOptions(bag, m.rows, m.cols, m.mk);
+        const q = Math.min(6, o.min) * 4 + o.kinds * 3 - bag.length * 2;
+        if (q > bestQ) { bestQ = q; best = bag; }
+        if (bag.length <= (L.pieces || 7) && o.min >= 3 && o.kinds >= 4) { best = bag; found = true; break; }
+      }
+    }
+    LVL.sol[i] = (best || []).map(function (s) { return {p: s.p, r: s.r, c: s.c}; });
+    LVL.bags[i] = (best || []).map(function (s) { return s.p; });
+    return LVL.bags[i];
+  }
+
+  function pieceKey(p) { return p.m.map(function (r) { return r.join(''); }).join('/'); }
+
+  // автосборка по сохранённому решению — для проверки и будущих подсказок
+  function levelAutoSolve() {
+    if (mode !== 'level') return null;
+    const sol = LVL.sol[lvl] || [];
+    sol.forEach(function (s) {
+      const key = pieceKey(s.p);
+      const idx = tray.findIndex(function (p) { return p && pieceKey(p) === key; });
+      if (idx >= 0) commit(idx, s.r, s.c);
+    });
+    return levelFill();
+  }
+
+  function levelFill() {
+    let total = 0, filled = 0;
+    for (let i = 0; i < grid.length; i++) {
+      if (mask && mask[i] !== 1) continue;
+      total++;
+      if (grid[i]) filled++;
+    }
+    return total ? filled / total : 0;
+  }
+
+  function clearDead() {
+    (LVL.dead || []).forEach(function (i) { if (cells[i]) cells[i].classList.remove('dead'); });
+    LVL.dead = [];
+  }
+
+  // клетки, которые уже нечем закрыть: подсвечиваем красным
+  function markDeadCells() {
+    clearDead();
+    const alive = tray.filter(Boolean);
+    if (!alive.length) return;
+    const bad = [];
+    for (let i = 0; i < grid.length; i++) {
+      if (mask && mask[i] !== 1) continue;
+      if (grid[i]) continue;
+      const r = (i / COLS) | 0, c = i % COLS;
+      let ok = false;
+      for (let k = 0; k < alive.length && !ok; k++) {
+        const p = alive[k];
+        for (let dr = 0; dr < p.h && !ok; dr++) {
+          for (let dc = 0; dc < p.w && !ok; dc++) {
+            if (!p.m[dr][dc]) continue;
+            if (canPlace(r - dr, c - dc, p)) ok = true;
+          }
+        }
+      }
+      if (!ok) bad.push(i);
+    }
+    bad.forEach(function (i) { if (cells[i]) cells[i].classList.add('dead'); });
+    LVL.dead = bad;
+  }
+
+  function levelAfterMove() {
+    const pct = levelFill();
+    if (pct >= 1) { finishLevel(); return; }
+    const left = tray.filter(Boolean).length;
+    markDeadCells();
+    updateHud();
+    if (!left) { levelFail(); return; }
+    if (!tray.some(p => p && hasSpot(p))) showToast('no moves — undo the last piece');
+  }
+
+  function undoLevel() {
+    if (mode !== 'level') return;
+    const u = LVL.undo.pop();
+    if (!u) return;
+    for (let r = 0; r < u.p.h; r++) {
+      for (let c = 0; c < u.p.w; c++) {
+        if (u.p.m[r][c]) grid[(u.row + r) * COLS + u.col + c] = null;
+      }
+    }
+    tray[u.idx] = u.p;
+    clearDead();
+    drawGrid();
+    renderTray();
+    updateHud();
+    sfx.tap();
+  }
+
+  function levelFail() {
+    if (over || won) return;
+    over = true;
+    clearDead();
+    sfx.lose();
+    showOverlay({
+      title: 'shape not complete',
+      text: 'filled <b>' + Math.round(levelFill() * 100) + '%</b>',
+      main: 'restart', onMain: () => startLevel(lvl),
+      second: 'menu', onSecond: goMenu
+    });
   }
 
   // ================== запуск ==================
@@ -2746,31 +3180,43 @@
     belt.active = false;
     ROWS = rows; COLS = cols; mask = mk; target = tg; mode = md; lvl = levelIdx;
     grid = new Array(ROWS * COLS).fill(null);
-    tray = refillTray();
+    LVL.undo = []; LVL.dead = [];
+    if (md === 'level') {
+      const used = [];
+      tray = levelBag(levelIdx).map(function (p) {
+        const m2 = p.m.map(r => r.slice());
+        const color = pickColor(used); used.push(color);
+        return {k: p.k, color: color, m: m2, h: m2.length, w: m2[0].length};
+      });
+      tray.sort(function (a, b) { return pieceArea(b) - pieceArea(a); });   // крупные первыми
+    } else {
+      tray = refillTray();
+    }
     score = 0; over = false; won = false; toastShown = false;
     hideOverlay(); hideToast();
+    loadBest();
     buildBoard();
     applyChrome();
     fit();
     drawGrid();
+    trayEl.style.removeProperty('--tcell');          // размер палитры считаем заново
+    trayEl.classList.toggle('palette', md === 'level');
     renderTray();
     updateHud();
     showScreen('scrGame');
+    paletteFit();                                   // мерить можно только на видимом экране
   }
 
   function startFree() { prepare(8, 8, null, 0, 'free', -1); }
 
-  function startLevel(i) {
+  function startLevel(i, fresh) {
     if (!levelUnlocked(i)) return;
-    const L = LEVELS[i];
-    const rows = L.art.length;
-    const cols = Math.max.apply(null, L.art.map(s => s.length));
-    const mk = new Uint8Array(rows * cols);
-    for (let r = 0; r < rows; r++) {
-      const line = L.art[r];
-      for (let c = 0; c < cols; c++) mk[r * cols + c] = line[c] === '#' ? 1 : 0;
+    if (fresh) {                                 // новая раскладка после победы
+      LVL.seed[i] = (LVL.seed[i] || 0) + 1;
+      LVL.bags[i] = null;
     }
-    prepare(rows, cols, mk, L.target, 'level', i);
+    const L = LEVELS[i], m = levelMaskOf(L), bag = levelBag(i);
+    prepare(m.rows, m.cols, m.mk, bag.length, 'level', i);
   }
 
   // ================== события ==================
@@ -2798,12 +3244,12 @@
   });
   $('beltBack').addEventListener('click', goMenu);
   $('beltStart').addEventListener('click', () => { sfx.tap(); startBelt(); });
+  $('btnUndo').addEventListener('click', () => { undoLevel(); });
   $('btnPause').addEventListener('click', () => { sfx.tap(); uiPause(); });
   $('earthPause').addEventListener('click', () => { sfx.tap(); uiPause(); });
   $('mResume').addEventListener('click', () => { sfx.tap(); uiResume(); });
   $('mPauseMenu').addEventListener('click', goMenu);
   $('musicPause').addEventListener('click', () => { sfx.tap(); musicPause(); });
-  $('btnEarth').addEventListener('click', () => { sfx.tap(); startEarth(); });
   $('earthEndBtn').addEventListener('click', goMenu);
 
   // музыка: меню -> настройка -> игра
@@ -2892,11 +3338,40 @@
     });
   });
   $('backMenu').addEventListener('click', goMenu);
-  $('btnRestart').addEventListener('click', () => {
+  $('pRestart').addEventListener('click', function () {
     sfx.tap();
-    if (mode === 'level') startLevel(lvl);
+    hidePause();
+    if (mode === 'music') startMusic();
+    else if (mode === 'level') startLevel(lvl);
     else if (mode === 'belt') startBelt();
     else startFree();
+  });
+
+  // сброс рекорда текущего режима (два шага, как у сброса прогресса)
+  let resetArm = 0, resetTimer = 0;
+  $('pResetBest').addEventListener('click', function () {
+    if (!resetArm) {
+      resetArm = 1;
+      this.textContent = 'sure? reset best';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        resetArm = 0;
+        $('pResetBest').textContent = 'reset best';
+      }, 2600);
+      return;
+    }
+    resetArm = 0;
+    clearTimeout(resetTimer);
+    this.textContent = 'reset best';
+    BESTS[bestKeyFor(mode)] = 0;
+    saveBESTS();
+    if (mode === 'music') {
+      MG.best = 0;
+      if ($('mBest')) $('mBest').textContent = 0;
+      if ($('mdiffBest')) $('mdiffBest').textContent = 'best 0';
+    }
+    else { best = 0; updateHud(); }
+    sfx.tap();
   });
   soundBtns.forEach(b => { if (b) b.addEventListener('click', toggleSound); });
 
@@ -2919,10 +3394,11 @@
     }
     if (sp) sp.addEventListener('pointerdown', reveal);
     window.addEventListener('keydown', reveal, {once: true});
-    setTimeout(reveal, 1520);
+    setTimeout(reveal, 5000);
   })();
 
   try { soundOn = localStorage.getItem('blocks.sound') !== '0'; } catch (e) {}
+  loadBESTS();
   loadBest();
   loadBeltCfg();
   renderBeltCfg();
@@ -2939,7 +3415,7 @@
       getScore: () => score,
       getBest: () => best,
       place: commit,
-      addScore: n => { score += n; updateHud(); checkMilestone(); },
+      addScore: n => { score += n; updateHud(); },
       poses: () => POSES.all.map(o => ({k: o.k, w: o.m[0].length, h: o.m.length, m: o.m})),
       checkOver: checkOver,
       isOver: () => over,
@@ -2948,6 +3424,35 @@
       getLevel: () => lvl,
       getTarget: () => target,
       dims: () => ({rows: ROWS, cols: COLS, mask: mask ? Array.from(mask) : null}),
+      lvlSolve: () => levelAutoSolve(),
+      lvlFail: () => { levelFail(); return true; },
+      testArt: function (art, tier) {
+        const m = levelMaskOf({art: art});
+        const tiers = [[5, 6], [4, 6], [3, 6]];
+        let best = null, bestQ = -1e9;
+        for (let t = 0; t < tiers.length; t++) {
+          const pool = levelPool(tier || 'hard', tiers[t][0], tiers[t][1]);
+          for (let s = 0; s < 6; s++) {
+            const rnd = mulberry32(1234 + s * 7919 + t * 104729);
+            const b = buildBag(m.rows, m.cols, m.mk, rnd, pool, 20000);
+            if (!b) continue;
+            const o = bagOptions(b, m.rows, m.cols, m.mk);
+            const q = Math.min(6, o.min) * 4 + o.kinds * 3 - b.length * 2;
+            if (q > bestQ) { bestQ = q; best = b; }
+          }
+        }
+        if (!best) return {ok: false};
+        const o = bagOptions(best, m.rows, m.cols, m.mk);
+        return {ok: true, n: best.length, cells: m.mk.reduce((a, v) => a + v, 0),
+                pieces: best.map(x => x.p.k), min: o.min, avg: +o.avg.toFixed(1), kinds: o.kinds};
+      },
+      lvlOpts: (i) => {
+        const m = levelMaskOf(LEVELS[i]);
+        return bagOptions(LVL.sol[i] || [], m.rows, m.cols, m.mk);
+      },
+      lvlInfo: () => ({lvl: lvl, fill: +levelFill().toFixed(3),
+                       left: tray.filter(Boolean).length, undo: LVL.undo.length,
+                       sol: (LVL.sol[lvl] || []).length, dead: (LVL.dead || []).length}),
       startFree: startFree,
       startLevel: startLevel,
       startBelt: startBelt,
